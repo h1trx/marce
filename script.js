@@ -90,7 +90,7 @@ function revealMessage() {
     createSparkles();
 
     // Show celebration message
-    showCelebration('💖 Special message revealed! 💖');
+    showCelebration('💖 Mensaje Especial Revelado! 💖');
 }
 
 function createSparkles() {
@@ -150,7 +150,7 @@ function restartJourney() {
     currentPage = 1;
     showPage(1);
     confetti.createConfetti();
-    showCelebration('Restarted with love! ❤️');
+    showCelebration('Reiniciado con Amor! ❤️');
     resetMedia();
 }
 
@@ -165,7 +165,7 @@ class Confetti {
         if (!container) return;
 
         const colors = ['#ff1493', '#ff69b4', '#ff8fc7', '#ffb6d9'];
-        
+
         for (let i = 0; i < 50; i++) {
             const confetti = document.createElement('div');
             confetti.style.position = 'fixed';
@@ -178,9 +178,9 @@ class Confetti {
             confetti.style.borderRadius = '50%';
             confetti.style.pointerEvents = 'none';
             confetti.style.zIndex = '999';
-            
+
             container.appendChild(confetti);
-            
+
             this.animateConfetti(confetti);
         }
     }
@@ -190,29 +190,29 @@ class Confetti {
         const xVelocity = (Math.random() - 0.5) * 10;
         const yVelocity = Math.random() * 5 + 5;
         const rotation = Math.random() * 720;
-        
+
         let startTime = Date.now();
-        
+
         const animate = () => {
             const elapsed = (Date.now() - startTime) / 1000;
             const progress = elapsed / duration;
-            
+
             if (progress > 1) {
                 confetti.remove();
                 return;
             }
-            
+
             const top = parseFloat(confetti.style.top) + yVelocity * 0.016;
             const left = parseFloat(confetti.style.left) + xVelocity * 0.016;
-            
+
             confetti.style.top = top + 'px';
             confetti.style.left = left + 'vw';
             confetti.style.opacity = (1 - progress) * 0.8;
             confetti.style.transform = `rotate(${rotation * progress}deg)`;
-            
+
             requestAnimationFrame(animate);
         };
-        
+
         animate();
     }
 }
@@ -222,17 +222,17 @@ const confetti = new Confetti();
 // ===== CELEBRATION MESSAGE =====
 function showCelebration(customMessage = null) {
     const messages = [
-        '💕 You are amazing!',
-        '✨ Keep shining!',
-        '🌸 Absolutely beautiful!',
-        '💖 Loved so much!',
-        '🌹 You deserve everything!',
-        '💫 More to discover!',
-        '🎀 So glad you\'re here!'
+        '💕 ¡Eres increíble!',
+        '✨ ¡Sigue brillando!',
+        '🌸 ¡Absolutamente hermosa!',
+        '💖 ¡Te quiero!',
+        '🌹 ¡Te lo mereces todo!',
+        '💫 ¡Más por descubrir!',
+        '🎀 ¡Qué alegra que estés aquí!'
     ];
-    
+
     const message = customMessage || messages[Math.floor(Math.random() * messages.length)];
-    
+
     const popup = document.createElement('div');
     popup.textContent = message;
     popup.style.position = 'fixed';
@@ -250,9 +250,9 @@ function showCelebration(customMessage = null) {
     popup.style.animation = 'popupAnimation 2s ease forwards';
     popup.style.textAlign = 'center';
     popup.style.pointerEvents = 'none';
-    
+
     document.body.appendChild(popup);
-    
+
     setTimeout(() => popup.remove(), 2000);
 }
 
@@ -314,15 +314,15 @@ function resetAudio() {
 }
 
 // ===== BUTTON INTERACTIONS =====
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Initialize page
     showPage(1);
 
     // Add ripple effect to buttons
     const buttons = document.querySelectorAll('.next-button, .prev-button, .restart-button');
-    
+
     buttons.forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             createRipple(event, this);
         });
     });
@@ -334,28 +334,28 @@ function createRipple(event, button) {
     const size = Math.max(rect.width, rect.height);
     const x = event.clientX - rect.left - size / 2;
     const y = event.clientY - rect.top - size / 2;
-    
+
     ripple.style.width = ripple.style.height = size + 'px';
     ripple.style.left = x + 'px';
     ripple.style.top = y + 'px';
-    
+
     button.appendChild(ripple);
-    
+
     setTimeout(() => ripple.remove(), 600);
 }
 
 // ===== PARALLAX EFFECT =====
-window.addEventListener('scroll', function() {
+window.addEventListener('scroll', function () {
     const scrolled = window.pageYOffset;
     const parallaxElements = document.querySelectorAll('.stars, .floating-flowers');
-    
+
     parallaxElements.forEach(element => {
         element.style.transform = `translateY(${scrolled * 0.5}px)`;
     });
 });
 
 // ===== KEYBOARD NAVIGATION =====
-document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === ' ') {
         nextPage();
     } else if (e.key === 'ArrowLeft') {
@@ -366,7 +366,7 @@ document.addEventListener('keydown', function(e) {
 // ===== EASTER EGG: HEART RAIN =====
 let heartRainActive = false;
 
-document.addEventListener('dblclick', function() {
+document.addEventListener('dblclick', function () {
     if (!heartRainActive) {
         heartRainActive = true;
         createHeartRain();
@@ -379,7 +379,7 @@ document.addEventListener('dblclick', function() {
 function createHeartRain() {
     const container = document.querySelector('.confetti-container');
     if (!container) return;
-    
+
     for (let i = 0; i < 30; i++) {
         const heart = document.createElement('div');
         heart.innerHTML = '❤️';
@@ -390,16 +390,16 @@ function createHeartRain() {
         heart.style.pointerEvents = 'none';
         heart.style.zIndex = '999';
         heart.style.opacity = '1';
-        
+
         container.appendChild(heart);
-        
+
         let top = -50;
         const speed = Math.random() * 2 + 3;
         const interval = setInterval(() => {
             top += speed;
             heart.style.top = top + 'px';
             heart.style.opacity = Math.max(0, 1 - (top / window.innerHeight));
-            
+
             if (top > window.innerHeight) {
                 clearInterval(interval);
                 heart.remove();
